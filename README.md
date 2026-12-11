@@ -11,13 +11,19 @@ Our current project installation can be done on Ubuntu and is as follows:
 cd /mnt/c/Users/OneDrive/Desktop/PPL/Final/
 
 rm -rf ~/myenv
+
 python3 -m venv ~/myenv
+
 ~/myenv/bin/pip install numpy
+
 ~/myenv/bin/pip install sounddevice
+
 sudo apt update
+
 sudo apt install libportaudio2
 
 (replace with your file)
+
 ~/myenv/bin/python your_script.py
 
 
