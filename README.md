@@ -58,15 +58,25 @@ Keyboard Controls:
 Similar to the previous grammar definitions, this serves as a clear map of controls and keys that can be used to create audio. 
 
 KEY         INSTRUMENT/FEATURE
+
 B     ->    BASS
+
 Z     ->    KICK
+
 X     ->    SNARE
+
 A     ->    HIGH TOM
+
 S     ->    MID TOM
+
 D     ->    LOW TOM
+
 C     ->    CLOSED HAT
+
 V     ->    OPEN HAT
+
 G     ->    COWBELL
+
 Q     ->    SAVE AND QUIT   
 
 Users can ultimately press any key to play that specific sound or save and quit their recording using "Q" producing an output.wav file for playback. 
