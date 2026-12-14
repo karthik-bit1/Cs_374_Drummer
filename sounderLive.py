@@ -416,7 +416,13 @@ def save_performance(hits):
 # 8. Run the program.
 
 def main():
-    tokens = lex_config(CONFIG_SCRIPT)
+    if len(sys.argv) > 1:
+        with open(sys.argv[1], "r", encoding="utf-8") as file:
+            config_text = file.read()
+    else:
+        config_text = CONFIG_SCRIPT
+
+    tokens = lex_config(config_text)
     keymap = build_sampler(tokens)
     hits = record_performance(keymap)
     save_performance(hits)
