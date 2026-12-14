@@ -1,7 +1,6 @@
 """Eight focused tests: four lexer cases and four parser cases.
 
-Run from the folder containing sounderLive.py:
-    python -m pytest tests/tests.py -v
+Run: python -m pytest tests/tests.py -v
 
 """
 
