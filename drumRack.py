@@ -278,7 +278,7 @@ def create_sound(
         )
         rattle = rattle * envelope(times, decay)
 
-        # A very short bright crack at the start.
+        # very short bright crack at the start.
         crack = make_noise(rng, count, 2500, 10000)
         crack = crack * np.exp(-150 * times)
         crack = crack * np.minimum(1.0, times / 0.0002)
@@ -297,12 +297,11 @@ def create_sound(
         base = base * pitch
         times, decay = make_times(11.0, length)
 
-        # The pitch settles on the tom's note instead of falling to 0 Hz.
         start = base * (1.2 + 0.3 * punch)
         phase = sweep_phase(times, start, base, 20)
         body = np.sin(phase) * envelope(times, decay)
 
-        # A quieter, faster overtone gives the shell some character.
+        # quieter, faster overtone gives the shellcharacter.
         overtone = np.sin(1.58 * phase) * envelope(times, decay * 2)
 
         stick = make_noise(rng, len(times), 2000, 8000)
@@ -329,10 +328,10 @@ def create_sound(
 
         ring = ring / len(HAT_PARTIALS)
 
-        # High-passed noise for the sizzle.
+        # high-passed noise for the sizzle.
         shimmer = make_noise(rng, count, 6500 * pitch, None)
 
-        # A quick tick on the front of the hit.
+        # quick tick on the front of the hit.
         tick = make_noise(rng, count, 5000, None)
         tick = tick * np.exp(-400 * times)
         tick = tick * np.minimum(1.0, times / 0.0002)
@@ -369,8 +368,7 @@ def create_sound(
     else:
         raise ValueError("Unknown instrument: " + instrument)
 
-    # Finishing: even out the level, saturate, fade the end to exactly
-    # zero, then set the final level.
+    # fade the end to exactly zero
     sound = normalize(sound, 1.0)
     sound = saturate(sound, base_drive + drive)
     sound = fade_out(sound, int(END_FADE_TIME * SAMPLE_RATE))
@@ -380,8 +378,7 @@ def create_sound(
     return sound.astype(np.float32)
 
 
-# 3b. Shared mixing helpers, used by both live playback and the saved file.
-
+# Shared mixing helpers, used by both live playback and the saved file.
 def soft_clip(signal):
     threshold = 0.7
     size = np.abs(signal)
@@ -390,11 +387,9 @@ def soft_clip(signal):
     result = np.where(size <= threshold, signal, np.sign(signal) * squeezed)
     return result.astype(np.float32)
 
-
 def choke_cut(sound, allowed):
 
     allowed = max(allowed, 0)
-
     if allowed >= len(sound):
         return sound
 
@@ -438,7 +433,7 @@ def build_sampler(tokens):
         if len(tokens) - index < 5:
             raise SyntaxError("Incomplete instrument configuration")
 
-        # See if tokens appear in the correct order.
+        # see if tokens appear in the correct order.
         for offset in range(5):
             actual_type = tokens[index + offset][0]
             expected_type = expected_types[offset]
@@ -529,8 +524,7 @@ class KeyReader:
         return data.decode("latin-1").lower()
 
 
-# 5b. Live playback.
-
+# Live playback
 class LiveMixer:
     def __init__(self):
         self.voices = []
@@ -599,7 +593,6 @@ class LiveMixer:
 
 
 # 6. Choose a preset.
-
 def choose_preset(names):
     if len(sys.argv) > 1:
         wanted = " ".join(sys.argv[1:])
