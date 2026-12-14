@@ -6,7 +6,7 @@ Run: python -m pytest tests/tests.py -v
 
 import pytest
 
-import sounderLive as app
+import drumRack as app
 
 
 # Four lexer cases.
