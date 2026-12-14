@@ -757,16 +757,10 @@ def save_performance(hits):
 # 8. Run the program.
 
 def main():
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], "r", encoding="utf-8") as file:
-            config_text = file.read()
-    else:
-        config_text = CONFIG_SCRIPT
-
     if not sys.stdin.isatty():
         raise SystemExit("Run this in an interactive terminal.")
 
-    presets = split_presets(lex_config(config_text))
+    presets = split_presets(lex_config(CONFIG_SCRIPT))
     kits = {}
 
     for name, tokens in presets.items():
